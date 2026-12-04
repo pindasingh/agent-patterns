@@ -1,0 +1,24 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+secrets.local.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local build, test, and IDE output
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.log
+
+# Locally held ebooks used as sources
+*.epub
+*.mobi
+*.azw3
