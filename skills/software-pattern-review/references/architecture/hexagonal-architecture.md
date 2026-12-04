@@ -1,6 +1,6 @@
 # Hexagonal architecture: ports and adapters
 
-**Type:** architecture pattern. **Example:** .NET 8 and 10.
+**Type:** architecture pattern. **Example targets:** .NET 11 and .NET 10.
 
 A port describes an interaction at the application boundary. An inbound port exposes an operation an adapter can drive, such as placing an order. An outbound port describes a capability that operation needs, such as saving an order. HTTP routes, message consumers, and tests are inbound adapters; SQL and HTTP clients are outbound adapters. A port can be a public use-case method, so an interface for every class is unnecessary. [Clean architecture](clean-architecture.md) describes the dependency direction; ports and adapters describe the roles at the boundary.
 

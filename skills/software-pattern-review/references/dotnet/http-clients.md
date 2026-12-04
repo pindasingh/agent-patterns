@@ -1,6 +1,6 @@
-# .NET 8 and 10: outbound HTTP clients
+# .NET: outbound HTTP clients
 
-**Type:** integration pattern. **Applies to:** `IHttpClientFactory` on .NET 8 and 10.
+**Type:** integration pattern. **Example targets:** .NET 11 and .NET 10 with `IHttpClientFactory`.
 
 When a use case calls an external system, let Application own an interface in business terms. Infrastructure implements it with a typed HTTP client and keeps the remote endpoints, wire DTOs, and response translation there. Register it once from the host and configure the URL there. Callers receive application data and pass cancellation; they do not manage HTTP responses or know status codes. A single upstream with several related operations normally needs one typed client, not one client per route.
 

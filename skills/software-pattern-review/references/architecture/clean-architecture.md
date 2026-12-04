@@ -1,6 +1,6 @@
 # Clean architecture: dependency direction in .NET
 
-**Type:** architecture pattern. **Example:** .NET 8 and 10.
+**Type:** architecture pattern. **Example targets:** .NET 11 and .NET 10.
 
 Keep application code independent of the web host, database, and other implementation details. The key rule is the direction of **compile-time references**. Application owns abstractions for capabilities its use cases need. Infrastructure implements those abstractions. The host wires implementations together; its composition root can reference Infrastructure even when handlers call Application only. A use case can call outward at runtime through an interface without reversing a project reference.
 
