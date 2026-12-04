@@ -2,7 +2,7 @@
 
 A software pattern library for people and coding agents. [Browse by subject or problem](skills/software-pattern-review/references/index.md), or read the [software pattern review skill](skills/software-pattern-review/SKILL.md) to apply the references during design, implementation, and review.
 
-The library starts with architecture, domain modeling, .NET, and MassTransit. Each reference identifies the problem, when the pattern fits, any relevant version constraints, and what the code should look like.
+The library starts with architecture, domain modeling, code design, .NET, and MassTransit. Each reference identifies the problem, when the pattern fits, any relevant version constraints, and what the code should look like. The [code design index](skills/software-pattern-review/references/code-design/index.md) routes from symptoms to before-and-after C# refactorings and cites the ideas that informed them.
 
 ## .NET starting point
 

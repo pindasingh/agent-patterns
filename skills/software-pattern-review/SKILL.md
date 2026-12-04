@@ -16,6 +16,7 @@ Start at the [pattern index](references/index.md). Find the problem or stack, th
 ## Apply the patterns
 
 - Trace the example's intent through the project's actual code or design. Check that the references point in the right direction, that runtime lifetimes match, or that the intended endpoint receives the message, depending on the pattern. Use existing targeted checks where available and distinguish what ran from what was inspected.
+- Treat a code smell as a reason to investigate. Identify the behavior, dependency, or call sequence that makes the code hard to change. Choose the smallest refactoring that removes the problem and verify that callers still get the intended behavior.
 - In implementation work, fix clear in-scope issues and recheck the affected path. For review-only requests, report findings without editing unless asked.
 
 ## Report

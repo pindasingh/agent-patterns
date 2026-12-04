@@ -5,6 +5,7 @@ Browse by subject, or start with the question closest to your task. Both routes 
 ## By subject
 
 - [Architecture](architecture/index.md) — project and dependency structure.
+- [Code design](code-design/index.md) — code smells, anti-patterns, and before-and-after refactorings.
 - [Domain modeling](domain-modeling/index.md) — domain boundaries, language, and behavior.
 - [.NET](dotnet/index.md) — dependency injection, HTTP, mapping, results, and SQL persistence.
 - [Messaging](messaging/index.md) — MassTransit commands, events, and topology.
@@ -16,6 +17,7 @@ Browse by subject, or start with the question closest to your task. Both routes 
 | Which projects can reference each other, and do I need a Domain project? | [Clean architecture](architecture/clean-architecture.md) |
 | Where do HTTP DTOs, use cases, domain entities, and SQL rows belong in a component? | [Component boundaries](architecture/component-boundaries.md) |
 | How can I drive a use case without HTTP, or replace an external dependency? | [Hexagonal architecture](architecture/hexagonal-architecture.md) |
+| How can I recognize and refactor a code smell or anti-pattern? | [Code design symptom index](code-design/index.md) |
 | How should I divide the business model and name its concepts? | [Domain-driven design](domain-modeling/domain-driven-design.md) |
 | How do I stop services from changing entity state around business rules? | [Rich domain model](domain-modeling/rich-domain-model.md) |
 | Where do I wire dependencies, and what lifetime fits? | [.NET dependency injection](dotnet/dependency-injection.md) |

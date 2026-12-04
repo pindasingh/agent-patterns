@@ -25,6 +25,6 @@ var dispatch = scope.ServiceProvider.GetRequiredService<DispatchOrders>();
 await dispatch.RunAsync(stoppingToken);
 ```
 
-**Review:** Trace construction from the host. Look for singleton-to-scoped capture, scopes disposed before asynchronous work completes, duplicate registrations that override a configured binding, and service-provider lookup in business logic. When registering multiple implementations, verify which one the actual entry point resolves.
+**Review:** Trace construction from the host. Look for singleton-to-scoped capture, scopes disposed before asynchronous work completes, duplicate registrations that override a configured binding, and service-provider lookup in business logic. When registering multiple implementations, verify which one the actual entry point resolves. See [injection choices](../code-design/injection-choices.md) for collaborators that vary per call or are genuinely optional.
 
 Sources: [DI overview and scopes](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview), [.NET 8 keyed DI](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8/runtime#keyed-di-services), [.NET 10 `AnyKey` changes](https://learn.microsoft.com/en-us/dotnet/core/compatibility/extensions/10.0/getkeyedservice-anykey).
