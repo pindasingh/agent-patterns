@@ -45,6 +45,6 @@ app.Run();
 
 The registration assumes the adapter's own dependencies, such as a database context, are also registered. Keep persistence types, ASP.NET request types, and broker envelopes outside Application and Domain.
 
-**Review:** Follow project references and public signatures. If there is a Domain project, name the rules it protects and find the methods that enforce them. A Domain project full of property bags while handlers enforce state transitions is an [anemic domain model](../domain-modeling/rich-domain-model.md). A CRUD application that uses plain data records and has no Domain project is an appropriate simpler design. See [hexagonal architecture](hexagonal-architecture.md) for implementing the boundaries.
+**Review:** Follow project references and public signatures. If there is a Domain project, name the rules it protects and find the methods that enforce them. A Domain project full of property bags while handlers enforce state transitions is an [anemic domain model](../domain-modeling/rich-domain-model.md). A CRUD application that uses plain data records and has no Domain project is an appropriate simpler design. See [component boundaries](component-boundaries.md) for where each model belongs and [hexagonal architecture](hexagonal-architecture.md) for implementing the seams.
 
 Source: [Microsoft: common web application architectures](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures#clean-architecture).
