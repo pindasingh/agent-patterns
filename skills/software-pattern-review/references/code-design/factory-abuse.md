@@ -2,7 +2,9 @@
 
 **Type:** DI misuse and refactoring. **Example:** .NET 11 and .NET 10.
 
-A factory is useful when creation depends on real runtime input or when an operation deliberately creates an object. A factory used solely to acquire a scoped dependency from a long-lived caller exposes a lifetime problem through the application API. The caller now owns creation and may use or dispose the instance incorrectly.
+Scope the operation at the host so the use case can receive a scoped collaborator directly.
+
+**Avoid:** Make a use case take a factory just to acquire a fresh scoped reader.
 
 ```csharp
 public interface IPriceReader
@@ -22,7 +24,7 @@ public sealed class FactoryBackedPriceCheck(IPriceReaderFactory readers)
 }
 ```
 
-Scope one operation at the host boundary. Within that scope, inject the real collaborator directly. Register `CheckPrice` and the concrete `IPriceReader` implementation as scoped.
+**Use:** Register `CheckPrice` and the concrete `IPriceReader` implementation as scoped. The host creates and owns the scope.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -44,7 +46,7 @@ public sealed class PricePollCycle(IServiceScopeFactory scopes)
 }
 ```
 
-If runtime data genuinely determines the action, model the choice explicitly. For example, let an export operation take a format and use a narrowly typed selector if it needs different writers. Do not replace one factory per dependency with a general factory that can resolve any service.
+If a caller is choosing a collaborator for a single operation, see [method injection](method-injection.md).
 
 **Review:** Ask what the caller knows at runtime that composition does not. When the answer is only “I need a fresh scoped instance,” move scope ownership outward. Check async work completes before disposal.
 

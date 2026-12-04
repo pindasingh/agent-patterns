@@ -2,7 +2,9 @@
 
 **Type:** DI anti-pattern. **Example:** C# on .NET 11 and .NET 10.
 
-A use case owns its inputs and decisions. When it constructs a specific database, file, or HTTP adapter, it also controls deployment choices that should belong to the host. Here the use case silently chooses the file system and a relative directory. Adding a second constructor that takes an adapter but retaining a default that creates its own does not remove that hidden path. The first edition calls the hidden-default constructor form *Bastard Injection*.
+Inject external collaborators so the host chooses infrastructure.
+
+**Avoid:** Let a use case choose the file system and relative directory.
 
 ```csharp
 public sealed class FixedReceiptHandler
@@ -14,7 +16,7 @@ public sealed class FixedReceiptHandler
 }
 ```
 
-Give the application a port and inject it. Keep the file adapter and its directory in Infrastructure and host composition. In a small program, assembling the object graph with `new` in `Program.cs` is enough.
+**Use:** Inject an application-owned port. Choose the file adapter and directory at the host; plain `new` is fine there.
 
 ```csharp
 public interface IReceiptArchive
@@ -39,4 +41,4 @@ The directory is provisioned and selected by the host. Keep using `new` for valu
 
 **Review:** Can the same use case run with a different storage adapter without changing its implementation? Check that configuration and any default adapter choice live at the composition root and that the refactoring keeps the original operation and cancellation behavior.
 
-Sources: [Mark Seemann, *Dependency Injection in .NET*, §5.2](https://www.manning.com/books/dependency-injection-in-dot-net), [Steven van Deursen and Mark Seemann, *Dependency Injection: Principles, Practices, Patterns*, §5.1](https://www.manning.com/books/dependency-injection-principles-practices-patterns).
+Source: [Steven van Deursen and Mark Seemann, *Dependency Injection: Principles, Practices, Patterns*, §5.1](https://www.manning.com/books/dependency-injection-principles-practices-patterns).

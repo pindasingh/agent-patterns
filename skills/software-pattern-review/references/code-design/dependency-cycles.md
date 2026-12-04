@@ -2,7 +2,9 @@
 
 **Type:** design smell. **Example:** .NET 11 and .NET 10.
 
-A cycle can mean that two responsibilities should be one module, or that one side depends on the other's concrete implementation. Inspect why the references exist before moving them. In this example, Catalog needs an availability answer; it does not need an Inventory implementation or record type.
+Inspect which module owns the behavior. Keep a cohesive responsibility together, or reverse the implementation reference through an application-owned port.
+
+**Avoid:** Make Catalog import Inventory just to get an availability answer when Inventory already depends the other way.
 
 ```text
 Before: Catalog.Application -> Inventory.Infrastructure -> Catalog.Application
@@ -10,7 +12,7 @@ After:  Inventory.Infrastructure -> Catalog.Application
         Host -> Catalog.Application, Inventory.Infrastructure
 ```
 
-Define the capability where it is consumed. Infrastructure implements the port, translating from inventory terminology. At runtime the call can still conceptually go from Catalog to Inventory; the compile-time dependency stays inward.
+**Use:** Define the capability where it is consumed. The adapter translates Inventory data; the compile-time direction stays inward.
 
 ```csharp
 namespace Catalog.Application

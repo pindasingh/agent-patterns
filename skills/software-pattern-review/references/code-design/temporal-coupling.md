@@ -2,7 +2,9 @@
 
 **Type:** code smell. **Example:** C# on .NET 11 and .NET 10.
 
-The smell is a sequence callers must remember even though the API accepts the wrong order. Here `CountDays` can run before `Initialize`, so successful construction tells the caller very little.
+Require the inputs needed for a usable object at creation.
+
+**Avoid:** Allow `CountDays` before the caller invokes `Initialize`.
 
 ```csharp
 public sealed class MutableStay
@@ -21,7 +23,7 @@ public sealed class MutableStay
 }
 ```
 
-Move required inputs to creation. If invalid dates are an ordinary input error, use a factory with an explicit failure outcome. Keep the valid range immutable so callers do not have to preserve it by coordinating setters.
+**Use:** Create the range with required inputs, return failure for invalid dates, and keep it immutable.
 
 ```csharp
 public sealed class Stay

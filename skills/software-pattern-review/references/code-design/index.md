@@ -1,6 +1,6 @@
 # Code design: smells, anti-patterns, and refactorings
 
-Start with the symptom. A **smell** suggests a problem worth investigating. An **anti-pattern** describes a recurring design whose costs outweigh its apparent convenience in this context. A **pattern** is a candidate solution: use it when it removes a concrete problem. The examples are written in C#; the design choices apply across stacks.
+Start with the symptom, or browse the [SOLID principles](solid/index.md). A **smell** is a signal to investigate; a **pattern** is a solution to apply when the problem calls for it.
 
 | When you see this | Read |
 | --- | --- |
@@ -8,16 +8,20 @@ Start with the symptom. A **smell** suggests a problem worth investigating. An *
 | One method reads data, decides policy, writes state, and does more work afterward | [Decomposition: separate decisions from I/O](decompose-policy-and-io.md) |
 | A constructor has many collaborators and different methods use different subsets | [Constructor over-injection](constructor-over-injection.md) |
 | A use case calls `IServiceProvider.GetRequiredService` to find a collaborator | [Service Locator](service-locator.md) |
-| A use case constructs its own infrastructure or selects an implicit default | [Control Freak](control-freak.md) |
+| A use case constructs its own infrastructure | [Control Freak](control-freak.md) |
+| A default constructor chooses the production dependency | [Bastard Injection](bastard-injection.md) |
 | Business logic reads the clock or other hidden environment state | [Ambient Context](ambient-context.md) |
 | An activation convention forces the use case to have a parameterless constructor | [Constrained Construction](constrained-construction.md) |
 | A use case takes a factory only to get around a service lifetime | [Misused factories](factory-abuse.md) |
 | Two modules need to reference each other | [Dependency cycles](dependency-cycles.md) |
+| A port exposes provider-specific behavior to callers | [Leaky abstraction](leaky-abstraction.md) |
 | Several use cases repeat the same behavior around a call | [Decorator](decorator.md) |
 | A caller catches exceptions to handle ordinary outcomes | [Explicit results](../dotnet/result-pattern.md) |
 | Handlers enforce every domain rule while entities only hold data | [Rich domain model](../domain-modeling/rich-domain-model.md) |
-| Dependencies are visible, but services are wired in multiple places | [Composition root and .NET DI](../dotnet/dependency-injection.md) |
-| Should a collaborator be passed to a constructor, a method, or an optional property? | [Injection choices](injection-choices.md) |
+| Dependencies are visible, but services are wired in multiple places | [Composition root](../dotnet/composition-root.md) |
+| How do I make required dependencies visible? | [Constructor injection](constructor-injection.md) |
+| A caller selects a collaborator for just one call | [Method injection](method-injection.md) |
+| A reusable object has an optional extension with a safe default | [Property injection](property-injection.md) |
 
 ## Reading
 

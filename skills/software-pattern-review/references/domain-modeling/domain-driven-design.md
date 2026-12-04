@@ -2,7 +2,7 @@
 
 **Type:** domain modeling approach. **Example targets:** .NET 11 and .NET 10.
 
-Use DDD when understanding the business rules and vocabulary materially changes the design. For simple CRUD and thin wrappers, keep [the application structure simple](../architecture/clean-architecture.md#start-without-a-domain-project-for-crud) and omit the Domain project. In a complex domain, start with business language and meaning. A bounded context is the boundary within which a model and its terms have a consistent meaning. In Ordering, an order captures a customer's purchase; in Fulfillment, a shipment captures work to dispatch it. The same identifier can connect the two without sharing an entity. A bounded context can start as a module in one deployment.
+Use DDD when understanding the business rules and vocabulary materially changes the design. A bounded context is the boundary within which a model and its terms have a consistent meaning. In Ordering, an order captures a customer's purchase; in Fulfillment, a shipment captures work to dispatch it. The same identifier can connect the two without sharing an entity. A bounded context can start as a module in one deployment.
 
 For example, expose a small integration contract from Ordering. Translate it at the inbound boundary of Fulfillment into that context's terminology:
 

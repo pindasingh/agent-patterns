@@ -5,13 +5,14 @@ description: Find and apply implementation-ready software design, architecture, 
 
 # Software pattern review
 
-Start at the [pattern index](references/index.md). Find the problem or stack, then read only the matching pattern pages. Use them during design and again on the finished change. A page explains when the pattern fits, gives working-style example code, and identifies the specific things to review.
+Start at the [pattern index](references/index.md). Find the problem or stack, then read only the matching recipes. Each recipe solves one problem: what to avoid, what to use instead, and what to verify. Use it during design and again on the finished change.
 
 ## Establish the context
 
 1. Identify the problem, its entry point and callers, and the behavior that must hold. Check local conventions and design decisions before adopting a pattern.
 2. Confirm the relevant language, runtime, framework, package, and transport versions. Use the affected project's manifests, dependency resolution, CI, and deployment targets. A local runtime or SDK alone does not define supported versions.
 3. Use the closest reference as a starting point. Adapt the code to the project, preserving the pattern's dependencies, lifetimes, or delivery semantics. If there is no matching page, say so when relevant and use primary sources for any version-sensitive recommendation. Keep the library focused: add a new pattern page only when the user asks for that topic.
+4. When updating the library, keep one independently retrievable problem per recipe. Add version sections only when the solution changes. Link to complete examples and other recipes instead of repeating their content.
 
 ## Apply the patterns
 

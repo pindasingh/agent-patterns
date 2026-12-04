@@ -29,7 +29,7 @@ builder.Services.AddMassTransit(x =>
 });
 ```
 
-Each consumer implements `IConsumer<OrderSubmitted>`. Default RabbitMQ consume topology binds the message exchange to each receive endpoint. On Azure Service Bus, configure a separate `SubscriptionEndpoint<OrderSubmitted>` on the topic for each logical subscriber, or use separate queues with explicit forwarding subscriptions.
+Each consumer implements `IConsumer<OrderSubmitted>`. Default RabbitMQ consume topology binds the message exchange to each receive endpoint. On Azure Service Bus, use [separate named subscriptions](azure-topic-subscribers.md).
 
 **Review:** Verify the names in the broker, then publish one event and check each intended subscriber receives it once in an ordinary successful delivery. Check retry separately; do not assume exactly-once delivery. Provision subscriber topology before relying on earlier events being delivered. If a subscriber uses a filter or routing key, read [explicit consume topology](explicit-consume-topology.md).
 

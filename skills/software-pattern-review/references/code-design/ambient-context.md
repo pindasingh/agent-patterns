@@ -2,7 +2,9 @@
 
 **Type:** DI anti-pattern. **Example:** C# on .NET 11 and .NET 10.
 
-A hidden clock, global current user, or mutable static business setting makes the same call produce different results with no visible change in inputs. Here the expiration rule cannot be exercised at the exact deadline without controlling the environment.
+Use explicit business inputs so callers and tests can exercise the same rule deterministically.
+
+**Avoid:** Let a domain rule read the global clock.
 
 ```csharp
 public sealed record ImplicitHold(DateTimeOffset ExpiresAt)
@@ -11,7 +13,7 @@ public sealed record ImplicitHold(DateTimeOffset ExpiresAt)
 }
 ```
 
-Pass the relevant value to the rule. The calling use case obtains a clock through an explicit dependency and reads it once per decision. Register `TimeProvider.System` in production; a test can supply a fixed clock or call the rule directly.
+**Use:** Pass the date to the rule. The use case reads its injected clock once. Register `TimeProvider.System` in production; a test can supply a fixed clock or call the rule directly.
 
 ```csharp
 public sealed record Hold(DateTimeOffset ExpiresAt)

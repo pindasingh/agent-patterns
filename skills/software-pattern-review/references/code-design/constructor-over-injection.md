@@ -2,7 +2,9 @@
 
 **Type:** code smell. **Example:** C# on .NET 11 and .NET 10.
 
-A long constructor is evidence to inspect, not a fixed limit. Look for operations that use different groups of dependencies, or infrastructure concerns that inflate the list. The example uses only three dependencies, but its read path does not use the dispatch queue or its policy.
+A long constructor is a signal to look for independent responsibilities, not a threshold to enforce.
+
+**Avoid:** Combine lookup and dispatch just because they concern the same records; this read path does not need the dispatch policy or queue.
 
 ```csharp
 public interface IDispatchQueue { void Enqueue(Guid orderId); }
@@ -25,7 +27,7 @@ public sealed class DispatchService(
 }
 ```
 
-Split the operations into responsibility-sized units. If lookup is only a pass-through, inject the existing read port; no new query service is required. If several dependencies actually implement a named capability together, extract that cohesive capability. Never introduce a dependency bag just to make the constructor shorter.
+**Use:** Split by responsibility. If lookup is a pass-through, inject the read port directly. Extract a capability only if its collaborators work together; avoid dependency bags.
 
 ```csharp
 public sealed class DispatchOrder(IDispatchQueue queue, IDispatchPolicy policy)

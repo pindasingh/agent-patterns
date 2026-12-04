@@ -2,7 +2,9 @@
 
 **Type:** DI anti-pattern. **Example:** C# on .NET 11 and .NET 10.
 
-Some activators require a parameterless constructor. When a use case has to conform directly, it cannot express required constructor dependencies. The usual workarounds are global lookups or configuring the object after it is constructed.
+Keep framework activation constraints at the boundary so required dependencies remain visible.
+
+**Avoid:** Force use cases to implement a parameterless constructor.
 
 ```csharp
 public interface IReportJob
@@ -18,7 +20,7 @@ public static class ParameterlessJobActivator
 }
 ```
 
-When you own activation, let it accept an already composed object. The host can construct it with DI or plain `new`; the use case retains a required constructor.
+**Use:** Accept an already composed object. The host can construct it with DI or plain `new`.
 
 ```csharp
 public interface IReportGenerator

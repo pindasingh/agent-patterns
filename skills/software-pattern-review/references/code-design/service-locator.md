@@ -2,7 +2,9 @@
 
 **Type:** DI anti-pattern. **Example:** C# on .NET 11 and .NET 10.
 
-A service locator lets a class ask a registry for its dependencies. A constructor that takes `IServiceProvider` appears to accept any configured provider, but the real requirement in this example is `IShipmentQueue`. Missing registration fails only when `ExecuteAsync` runs, and callers must inspect the implementation to see what it needs.
+Declare required collaborators directly so callers can see them and wiring fails at construction rather than mid-operation.
+
+**Avoid:** Give the handler a general registry and look up its real dependency in the method.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -19,7 +21,7 @@ public sealed class LocatedShipmentHandler(IServiceProvider services)
 }
 ```
 
-Declare the collaborator in the constructor and move resolution to the composition root. Callers and tests can construct the use case directly with an implementation of the port.
+**Use:** Declare the port in the constructor and move resolution to the composition root.
 
 ```csharp
 public sealed class QueueShipment(IShipmentQueue queue)
