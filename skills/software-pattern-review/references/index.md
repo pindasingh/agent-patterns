@@ -23,6 +23,9 @@ Browse by subject, or start with the question closest to your task. Both routes 
 | How should I divide the business model and name its concepts? | [Domain-driven design](domain-modeling/domain-driven-design.md) |
 | How do I stop services from changing entity state around business rules? | [Rich domain model](domain-modeling/rich-domain-model.md) |
 | Where do I wire dependencies, and what lifetime fits? | [.NET dependency injection](dotnet/dependency-injection.md) |
+| How can a web app and an MCP tool share a business operation? | [ASP.NET Core MCP tool adapters](dotnet/mcp-tool-adapters.md) |
+| How do I expose an authenticated MCP server on Azure? | [Hosting remote MCP on Azure](dotnet/azure-remote-mcp.md) |
+| How do I recover an uncertain provider write and notify the caller? | [Durable provider operations](messaging/durable-provider-operations.md) |
 | What belongs in an ASP.NET Core endpoint? | [Thin HTTP APIs](dotnet/thin-http-api.md) |
 | How do I run FluentValidation before a bound request reaches the handler? | [FluentValidation request validation](dotnet/fluentvalidation-request-validation.md) |
 | Where should an outbound HTTP client live and how should I register it? | [.NET HTTP clients](dotnet/http-clients.md) |
