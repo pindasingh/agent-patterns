@@ -1,11 +1,12 @@
 # Agent Patterns
 
-A shared reference library for recurring software design and implementation problems. Each pattern records when it applies, what to use, and how to check the result. The example stack and version constraints are recorded where they matter.
+A shared library of reference notes for recurring software development problems. Reference notes are plain Markdown and can be read directly by people and agents.
 
-- [Browse by subject](patterns/index.md) — architecture, components, code design, domain modeling, .NET, and messaging.
-- [Find by problem](wiki/index.md) — start with a question or symptom and follow it to the relevant reference.
+- [Browse by area](overviews/areas/index.md) — start with the part of software development your question concerns.
+- [Browse by language](overviews/languages/index.md) — find language-specific references and examples.
+- [Browse by technology](overviews/technologies/index.md) — find guidance for a runtime, framework, library, or transport.
 - [Browse examples](examples/index.md) — follow longer code examples and component walkthroughs.
 
-Both indexes link to the same reference pages. You can also link directly to a pattern or example from a project. Check the project's constraints and supported versions before applying a reference.
+The overviews link to the same notes in `references/`. Notes link to related material and to their original sources. You can also link straight to a note or example from a project. Check the project's constraints and supported versions before applying a reference.
 
 [AGENTS.md](AGENTS.md) explains how to find and maintain references in this repository.
