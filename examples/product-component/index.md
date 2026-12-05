@@ -102,4 +102,4 @@ public sealed class ProductUseCases(IProductStore store)
 
 **Review:** Trace one operation from the [HTTP adapter](api.md) through the use case and into the [SQL adapter](persistence.md). Check that only the API serializes response DTOs, only Infrastructure materializes row DTOs, and domain rules still run for non-HTTP callers. Restore stored state explicitly instead of replaying creation rules that may change a saved status.
 
-Recipes: [component boundaries](../../references/architecture/component-boundaries.md), [plain C# mapping](../../references/dotnet/object-mapping.md), [explicit results](../../references/dotnet/result-pattern.md).
+Recipes: [component boundaries](../../patterns/components/component-boundaries.md), [plain C# mapping](../../patterns/dotnet/object-mapping.md), [explicit results](../../patterns/dotnet/result-pattern.md).
