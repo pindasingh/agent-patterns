@@ -1,13 +1,12 @@
 # Agent Patterns
 
-A software pattern library for people and coding agents. [Browse by subject or problem](skills/software-pattern-review/references/index.md), or read the [software pattern review skill](skills/software-pattern-review/SKILL.md) to apply the references during design, implementation, and review.
+A shared library of reference notes for recurring software development problems. Reference notes are plain Markdown and can be read directly by people and agents.
 
-One recipe solves one problem: when it applies, what to avoid, and what to do instead. The [code design index](skills/software-pattern-review/references/code-design/index.md) routes from symptoms to short C# refactorings. The [SOLID index](skills/software-pattern-review/references/code-design/solid/index.md) gives each principle its own recipe. Longer examples live separately; recipes grow only when supported versions need different answers.
+- [Browse by area](overviews/areas/index.md) — start with the part of software development your question concerns.
+- [Browse by language](overviews/languages/index.md) — find language-specific references and examples.
+- [Browse by technology](overviews/technologies/index.md) — find guidance for a runtime, framework, library, or transport.
+- [Browse examples](examples/index.md) — follow longer code examples and component walkthroughs.
 
-## .NET starting point
+The overviews link to the same notes in `references/`. Notes link to related material and to their original sources. You can also link straight to a note or example from a project. Check the project's constraints and supported versions before applying a reference.
 
-Prefer the simplest structure that preserves the boundaries you need. Use [Clean Architecture](skills/software-pattern-review/references/architecture/clean-architecture.md) to keep application code independent of hosting and infrastructure. For CRUD and thin wrappers, skip the Domain project. For complex business rules, use [DDD](skills/software-pattern-review/references/domain-modeling/domain-driven-design.md) and put invariants inside [entities and aggregate roots](skills/software-pattern-review/references/domain-modeling/rich-domain-model.md). Use [plain C# mapping](skills/software-pattern-review/references/dotnet/object-mapping.md) at boundaries and [explicit results](skills/software-pattern-review/references/dotnet/result-pattern.md) for expected outcomes.
-
-See the [product component example](skills/software-pattern-review/examples/product-component/index.md) for a thin HTTP API, separate HTTP and SQL DTOs, and a domain entity. For SQL persistence, prefer [explicit queries and Dapper](skills/software-pattern-review/references/dotnet/dapper-persistence.md); do not introduce EF Core.
-
-Prefer the [latest stable .NET](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) for new examples. Include the current LTS when relevant and compatibility notes when older targets need a different implementation.
+[AGENTS.md](AGENTS.md) explains how to find and maintain references in this repository.
